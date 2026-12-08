@@ -1,10 +1,10 @@
-AVALIAÇÃO EXPERIMENTAL: BUBBLE SORT vs BUBBLE SORT OTIMIZADO vs MERGE SORT
+EXPERIMENTAL EVALUATION: BUBBLE SORT vs OPTIMIZED BUBBLE SORT vs MERGE SORT
 
-Os valores estão em milissegundos (ms), no formato média ± desvio padrão.
+The values are in milliseconds (ms), in mean ± standard deviation format.
 
-CENÁRIO DE ENTRADA: Aleatório
+INPUT SCENARIO: Random
 
-Elementos | Bubble clássico (média ± desvio) | Bubble otimizado (média ± desvio) | Merge Sort (média ± desvio)
+Elements | Classic Bubble (mean ± std dev) | Optimized Bubble (mean ± std dev) | Merge Sort (mean ± std dev)
 ----------------------------------------------------------------------------------------------------
 1000      |     0.977313 ± 0.308403         |     0.835303 ± 0.315604           |     0.063130 ± 0.012720
 5000      |    20.511233 ± 2.086456         |    16.492823 ± 3.359479           |     0.278993 ± 0.036445
@@ -12,9 +12,9 @@ Elementos | Bubble clássico (média ± desvio) | Bubble otimizado (média ± de
 50000     |  3059.446537 ± 181.899569       |  3109.194857 ± 239.436039         |     3.079663 ± 0.287411
 100000    | 12316.341003 ± 511.993461       | 12381.380087 ± 443.098882         |     6.298133 ± 0.634805
 
-CENÁRIO DE ENTRADA: Crescente
+INPUT SCENARIO: Ascending
 
-Elementos | Bubble clássico (média ± desvio) | Bubble otimizado (média ± desvio) | Merge Sort (média ± desvio)
+Elements | Classic Bubble (mean ± std dev) | Optimized Bubble (mean ± std dev) | Merge Sort (mean ± std dev)
 ----------------------------------------------------------------------------------------------------
 1000      |     0.309887 ± 0.015552         |     0.001120 ± 0.000041           |     0.041190 ± 0.033554
 5000      |     7.431657 ± 0.177650         |     0.005470 ± 0.000065           |     0.197457 ± 0.005193
@@ -22,9 +22,9 @@ Elementos | Bubble clássico (média ± desvio) | Bubble otimizado (média ± de
 50000     |   459.915147 ± 128.037458       |     0.035790 ± 0.016081           |     1.793120 ± 0.290860
 100000    |  1669.048717 ± 211.219718       |     0.058670 ± 0.012822           |     3.461463 ± 0.306048
 
-CENÁRIO DE ENTRADA: Decrescente
+INPUT SCENARIO: Descending
 
-Elementos | Bubble clássico (média ± desvio) | Bubble otimizado (média ± desvio) | Merge Sort (média ± desvio)
+Elements | Classic Bubble (mean ± std dev) | Optimized Bubble (mean ± std dev) | Merge Sort (mean ± std dev)
 ----------------------------------------------------------------------------------------------------
 1000      |     0.295510 ± 0.011695         |     0.335047 ± 0.001719           |     0.027680 ± 0.024842
 5000      |     9.920033 ± 3.235869         |    11.394983 ± 3.913698           |     0.158230 ± 0.029509

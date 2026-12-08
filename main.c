@@ -26,7 +26,7 @@ double standard_deviation(const Statistics *statistics) {
     return sqrt(statistics->sum_squared_differences / (statistics->count - 1));
 }
 
-// 1. Bubble Sort clássico
+// 1. Classic Bubble Sort
 void bubble_sort_classic(int *v, int n) {
     for (int i = 0; i < n - 1; i++) {
         for (int j = 0; j < n - i - 1; j++) {
@@ -39,7 +39,7 @@ void bubble_sort_classic(int *v, int n) {
     }
 }
 
-// 2. Bubble Sort otimizado (saída antecipada com sinalizador)
+// 2. Optimized Bubble Sort (early exit with flag)
 void bubble_sort_optimized(int *v, int n) {
     for (int i = 0; i < n - 1; i++) {
         int swapped = 0;
@@ -51,7 +51,7 @@ void bubble_sort_optimized(int *v, int n) {
                 swapped = 1;
             }
         }
-        if (!swapped) break; // Para se o vetor já estiver ordenado
+        if (!swapped) break; // Stop if the array is already sorted
     }
 }
 
@@ -89,7 +89,7 @@ void merge_sort_wrapper(int *v, int n) {
     }
 }
 
-// Geração de dados (0: Aleatório, 1: Crescente, 2: Decrescente)
+// Data generation (0: Random, 1: Ascending, 2: Descending)
 void generate_data(int *v, int n, int type) {
     if (type == 0) {
         for (int i = 0; i < n; i++) v[i] = rand() % (n * 10);
@@ -121,22 +121,22 @@ int main(void) {
 
     int sizes[] = {1000, 5000, 10000, 50000, 100000};
     int num_sizes = sizeof(sizes) / sizeof(sizes[0]);
-    const char *scenario_names[] = {"Aleatório", "Crescente", "Decrescente"};
+    const char *scenario_names[] = {"Random", "Ascending", "Descending"};
     FILE *results_file = fopen("results.csv", "w");
     if (results_file == NULL) {
-        fprintf(stderr, "Não foi possível criar o arquivo results.csv.\n");
+        fprintf(stderr, "Could not create the results.csv file.\n");
         return 1;
     }
 
-    fprintf(results_file, "cenário;elementos;bubble_clássico_média_ms;bubble_clássico_desvio_padrão_ms;bubble_otimizado_média_ms;bubble_otimizado_desvio_padrão_ms;merge_sort_média_ms;merge_sort_desvio_padrão_ms\n");
+    fprintf(results_file, "scenario;elements;bubble_classic_mean_ms;bubble_classic_std_dev_ms;bubble_optimized_mean_ms;bubble_optimized_std_dev_ms;merge_sort_mean_ms;merge_sort_std_dev_ms\n");
 
     printf("=========================================================================\n");
-    printf("   AVALIAÇÃO EXPERIMENTAL: BUBBLE SORT vs BUBBLE SORT OTIMIZADO vs MERGE SORT\n");
+    printf("   EXPERIMENTAL EVALUATION: BUBBLE SORT vs OPTIMIZED BUBBLE SORT vs MERGE SORT\n");
     printf("=========================================================================\n\n");
 
     for (int t = 0; t < 3; t++) {
-        printf(">>> CENÁRIO DE ENTRADA: %s <<<\n", scenario_names[t]);
-        printf("%-10s | %-29s | %-31s | %-27s\n", "Elementos", "Bubble clássico (média ± desvio)", "Bubble otimizado (média ± desvio)", "Merge Sort (média ± desvio)");
+        printf(">>> INPUT SCENARIO: %s <<<\n", scenario_names[t]);
+        printf("%-10s | %-29s | %-31s | %-27s\n", "Elements", "Classic Bubble (mean ± std dev)", "Optimized Bubble (mean ± std dev)", "Merge Sort (mean ± std dev)");
         printf("----------------------------------------------------------------------------------------------------\n");
 
         for (int s = 0; s < num_sizes; s++) {

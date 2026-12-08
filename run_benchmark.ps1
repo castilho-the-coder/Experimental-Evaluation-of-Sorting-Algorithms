@@ -9,10 +9,10 @@ if (-not $compiler) {
 if (-not $compiler) {
     $compiler = Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\MartinStorsjo.LLVM-MinGW.UCRT*" -Recurse -Filter gcc.exe | Select-Object -First 1 -ExpandProperty FullName
 }
-if (-not $compiler) { throw 'GCC não encontrado. Instale o MinGW ou o LLVM-MinGW UCRT.' }
+if (-not $compiler) { throw 'GCC not found. Install MinGW or LLVM-MinGW UCRT.' }
 
 & $compiler -x c (Join-Path $project 'main.c') -O2 -o (Join-Path $project 'programa.exe') -lm
-if ($LASTEXITCODE -ne 0) { throw 'A compilação falhou.' }
+if ($LASTEXITCODE -ne 0) { throw 'Compilation failed.' }
 
 Push-Location $project
 $output = & (Join-Path $project 'programa.exe') 2>&1

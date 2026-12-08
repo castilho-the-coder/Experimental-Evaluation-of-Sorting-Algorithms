@@ -1,25 +1,25 @@
-# Avaliação experimental de algoritmos de ordenação
+# Experimental Evaluation of Sorting Algorithms
 
-Experimento em C que compara o Bubble Sort clássico, o Bubble Sort otimizado com saída antecipada e o Merge Sort em vetores aleatórios, crescentes e decrescentes.
+An experiment in C that compares classic Bubble Sort, optimized Bubble Sort with early exit, and Merge Sort on random, ascending, and descending arrays.
 
-## Requisitos
+## Requirements
 
 - Windows
-- LLVM-MinGW UCRT com GCC
+- LLVM-MinGW UCRT with GCC
 - PowerShell
 
-## Compilação e execução
+## Compilation and Execution
 
-O arquivo-fonte chama-se `main.c`. Execute:
+The source file is called `main.c`. Run:
 
 ```powershell
 .\run_benchmark.ps1
 ```
 
-A compilação usa `gcc -x c -O2`. A medição de tempo usa `QueryPerformanceCounter`. Cada cenário é executado 30 vezes. O programa calcula a média e o desvio padrão amostral dos tempos em milissegundos para cada algoritmo e tamanho de entrada, incluindo até 100.000 elementos.
+Compilation uses `gcc -x c -O2`. Time measurement uses `QueryPerformanceCounter`. Each scenario is executed 30 times. The program computes the mean and the sample standard deviation of the times in milliseconds for each algorithm and input size, including up to 100,000 elements.
 
-## Arquivos
+## Files
 
-- `main.c`: implementação em C e benchmark.
-- `run_benchmark.ps1`: compila e executa o benchmark.
-- `results.csv`: resultados da execução mais recente, usando `;` como separador.
+- `main.c`: C implementation and benchmark.
+- `run_benchmark.ps1`: compiles and runs the benchmark.
+- `results.csv`: results of the most recent execution, using `;` as the separator.
